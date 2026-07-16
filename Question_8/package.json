@@ -1,0 +1,20 @@
+{
+  "name": "question_8",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "server": "node app.js",
+    "test": "node testScript.js",
+    "start": "node app.js",
+    "hello": "echo Hello NodeJS!!",
+    "info": "echo This is user defined script!!"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

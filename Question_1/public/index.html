@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELLO NodeJS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00c6ff);
+}
+.container{
+    width:420px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+h1{
+    color:#0077cc;
+    margin-bottom:15px;
+}
+p{
+    color:#555;
+    margin-bottom:20px;
+}
+button{
+    background:#0077cc;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#005fa3;
+    transform:scale(1.05);
+}
+#result{
+    margin-top:25px;
+    color:green;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AJAX API CALL</h1>
+    <p>Click the button.</p>
+
+    <button onclick="getHello()">
+        Get Greetings
+    </button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function getHello(){
+    fetch("/gethello")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("result").innerHTML = data;
+    })
+    .catch(error => {
+        document.getElementById("result").innerHTML = "Error!";
+        console.log(error);
+    });
+}
+</script>
+
+</body>
+</html>
